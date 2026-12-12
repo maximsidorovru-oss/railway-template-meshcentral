@@ -1,1 +1,20 @@
-import{readFileSync}from"node:fs";import assert from"node:assert/strict";const d=readFileSync("Dockerfile","utf8"),e=readFileSync("entrypoint.sh","utf8"),r=readFileSync("README.md","utf8");assert.match(d,/meshcentral:1\.2\.5-debian@sha256:[a-f0-9]{64}/);assert.doesNotMatch(d,/:latest/);assert.match(e,/--createaccount/);assert.match(e,/--datapath/);assert.match(e,/--filespath/);assert.match(e,/backupPath/);assert.match(e,/sessionRecording/);assert.doesNotMatch(e,/rm -rf.*meshcentral/);assert.match(e,/NewAccounts: false/);assert.match(e,/tlsOffload: true/);assert.match(e,/aliasPort: 443/);assert.match(e,/unset MESHCENTRAL_ADMIN_PASSWORD MESHCENTRAL_SESSION_KEY/);assert.match(r,/Do not scale horizontally/);console.log("static template checks passed");
+import{readFileSync}from"node:fs";
+import assert from"node:assert/strict";
+const d=readFileSync("Dockerfile","utf8"),e=readFileSync("entrypoint.sh","utf8"),r=readFileSync("README.md","utf8");
+assert.match(d,/meshcentral:1\.3\.2-debian@sha256:[a-f0-9]{64}/);
+assert.doesNotMatch(d,/:latest/);
+assert.match(e,/bootstrap --createaccount/);
+assert.match(e,/bootstrap --adminaccount/);
+assert.ok(e.indexOf("bootstrap --createaccount") < e.indexOf("bootstrap --adminaccount") && e.indexOf("bootstrap --adminaccount") < e.indexOf('touch "$marker"'));
+assert.match(e,/--datapath/);
+assert.match(e,/--filespath/);
+assert.match(e,/backupPath/);
+assert.match(e,/sessionRecording/);
+assert.doesNotMatch(e,/rm -rf.*meshcentral/);
+assert.match(e,/NewAccounts: false/);
+assert.match(e,/tlsOffload: true/);
+assert.match(e,/aliasPort: 443/);
+assert.match(e,/unset MESHCENTRAL_ADMIN_PASSWORD MESHCENTRAL_SESSION_KEY/);
+assert.match(r,/Do not scale horizontally/);
+console.log("static template checks passed");
+

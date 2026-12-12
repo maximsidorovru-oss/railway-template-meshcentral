@@ -57,14 +57,26 @@ fi
 
 marker=$data_path/.railway-admin-created
 if [ ! -f "$marker" ]; then
-  node /opt/meshcentral/meshcentral/meshcentral \
-    --datapath "$data_path" \
-    --filespath "$files_path" \
-    --configfile config.json \
-    --createaccount "$MESHCENTRAL_ADMIN_USER" \
+  # Set administrator rights only for a newly created account. Never promote
+  # an existing username, even after an interrupted first start.
+  case "$MESHCENTRAL_ADMIN_USER" in
+    ''|*[!A-Za-z0-9_.@-]*) echo 'Invalid initial administrator name.' >&2; exit 1 ;;
+  esac
+  bootstrap() {
+    result=$(node /opt/meshcentral/meshcentral/meshcentral \
+      --datapath "$data_path" --filespath "$files_path" --configfile config.json "$@")
+    # MeshCentral also returns exit 0 for some failures, including duplicate accounts.
+    case "$result" in
+      'Done.'|*'
+Done.'|'Done. This command will only work if MeshCentral is stopped.'|*'
+Done. This command will only work if MeshCentral is stopped.') ;;
+      *) echo 'Could not verify account bootstrap. Review existing data before restarting.' >&2; exit 1 ;;
+    esac
+  }
+  bootstrap --createaccount "$MESHCENTRAL_ADMIN_USER" \
     --pass "$MESHCENTRAL_ADMIN_PASSWORD" \
-    --email "$MESHCENTRAL_ADMIN_EMAIL" \
-    --name "Railway Admin"
+    --email "$MESHCENTRAL_ADMIN_EMAIL" --name "Railway Admin"
+  bootstrap --adminaccount "$MESHCENTRAL_ADMIN_USER"
   touch "$marker"
 fi
 

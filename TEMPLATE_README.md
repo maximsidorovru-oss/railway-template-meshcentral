@@ -29,3 +29,9 @@ This one-replica topology does not represent optional direct TCP, UDP, CIRA, or 
 ## Why Deploy MeshCentral on Railway?
 
 Railway provides managed HTTPS, a stable public hostname, generated credentials, persistent storage with backups, health checks, and Git-driven rollouts for browser-based remote management.
+
+## First administrator and existing volumes
+
+On a new volume, the wrapper creates the configured account and assigns it administrator rights before starting MeshCentral. Use letters, numbers, dots, underscores, hyphens or @ for the initial username. Replace the example email with an address you control.
+
+Existing volumes keep their current accounts and permissions. Earlier wrapper versions could create the first account without site administrator rights. Before upgrading, check that your administrator can open My Files. If access is missing, back up the volume, stop the server and have the volume owner verify the intended account using MeshCentral’s offline account administration tools. Changing the initial username variable does not grant privileges. Retain the original account marker and session key.
