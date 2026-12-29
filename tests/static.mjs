@@ -1,7 +1,7 @@
 import{readFileSync}from"node:fs";
 import assert from"node:assert/strict";
 const d=readFileSync("Dockerfile","utf8"),e=readFileSync("entrypoint.sh","utf8"),r=readFileSync("README.md","utf8");
-assert.match(d,/meshcentral:1\.3\.2-debian@sha256:[a-f0-9]{64}/);
+assert.match(d,/meshcentral:1\.3\.3-debian@sha256:[a-f0-9]{64}/);
 assert.doesNotMatch(d,/:latest/);
 assert.match(e,/bootstrap --createaccount/);
 assert.match(e,/bootstrap --adminaccount/);
