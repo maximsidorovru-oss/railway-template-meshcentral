@@ -18,7 +18,7 @@ if [ ! -f "$config" ]; then
   node <<'JS'
 const fs = require('fs');
 const config = {
-  $schema: 'https://raw.githubusercontent.com/Ylianst/MeshCentral/1.2.5/meshcentral-config-schema.json',
+  $schema: 'https://raw.githubusercontent.com/Ylianst/MeshCentral/1.3.3/meshcentral-config-schema.json',
   settings: {
     cert: process.env.MESHCENTRAL_HOSTNAME,
     dataPath: '/data/meshcentral-data',

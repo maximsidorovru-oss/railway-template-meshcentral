@@ -2,8 +2,8 @@
 
 ## MeshCentral
 
-- Version: 1.2.6
-- Source: https://github.com/Ylianst/MeshCentral/tree/1.2.6
+- Version: 1.3.3
+- Source: https://github.com/Ylianst/MeshCentral/tree/1.3.3
 - Copyright: Ylian Saint-Hilaire and contributors
 - License: Apache License 2.0
 
